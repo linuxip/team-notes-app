@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>团队记事工具</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📝 团队记事工具</h1>
+      <div class="user-info">
+        <input type="text" id="usernameInput" placeholder="输入你的名字" />
+        <span class="online-count">在线用户: <span id="onlineCount">0</span></span>
+      </div>
+    </header>
+    
+    <div class="main-content">
+      <aside class="sidebar">
+        <button class="btn btn-primary" onclick="createNewNote()">+ 新建记事</button>
+        <div class="notes-list" id="notesList">
+          <!-- 记事列表 -->
+        </div>
+      </aside>
+      
+      <main class="editor">
+        <div id="editorPlaceholder" class="placeholder">
+          <p>选择或创建一个记事开始编辑</p>
+        </div>
+        <div id="editorContainer" class="editor-container" style="display: none;">
+          <div class="editor-header">
+            <input type="text" id="noteTitle" placeholder="记事标题" />
+            <div class="editor-actions">
+              <button class="btn btn-danger" onclick="deleteCurrentNote()">删除</button>
+              <button class="btn btn-success" onclick="saveNote()">保存</button>
+            </div>
+          </div>
+          <div class="editor-meta">
+            <span id="lastEdited"></span>
+            <span id="author"></span>
+          </div>
+          <textarea id="noteContent" placeholder="开始输入你的记事内容..."></textarea>
+          <div id="typingIndicator" class="typing-indicator"></div>
+        </div>
+      </main>
+    </div>
+    
+    <footer>
+      <div class="active-users">
+        <span>在线用户:</span>
+        <div id="usersList" class="users-list"></div>
+      </div>
+    </footer>
+  </div>
+  
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
